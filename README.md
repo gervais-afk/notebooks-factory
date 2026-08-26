@@ -196,9 +196,10 @@ cd notebooks-factory
 ## 👨‍💻 Creator & Intellectual Property
 
 * **Creator & Lead AI Engineer**: **KOA MARIE GERVAIS NELLY (Gervais Marie)** ([@gervais-afk](https://github.com/gervais-afk) / [Devpost: magenel85](https://devpost.com/magenel85))
-* **Google Affiliation**: **Google Developer Program Member** ([Google Developers Profile](https://me.developers.google.com/u/me)).
+* **Google Affiliation**: **Google Developer Program Member** ([Google Developers Profile](https://me.developers.google.com/u/113140160674270711299)).
 * **Academic Background**: Master's Degree in Applied AI & Data Science (*University of Ngaoundéré*) & Civil Engineering Specialist (*IUC Douala*).
-* **Professional Profiles**: [LinkedIn Profile](https://www.linkedin.com/in/marie-gervais-koa) · [GitHub Portfolio](https://github.com/gervais-afk)
+* **Professional Profiles**: [LinkedIn Profile](https://linkedin.com/in/marie-gervais-koa) · [GitHub Portfolio](https://github.com/gervais-afk) · [Devpost Profile](https://devpost.com/magenel85) · [Official Web Portfolio](https://portfolio-gervais.vercel.app/)
+* **Technical Publication**: [Dev.to Article: Multi-Agent MLOps with Google TabFM & Gemma](https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7)
 
 ---
 
