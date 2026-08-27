@@ -211,7 +211,8 @@ cd notebooks-factory
 * **Devpost Official Submission**: [https://devpost.com/software/dataset-automator](https://devpost.com/software/dataset-automator)
 * **Live Production Deployment**: [https://dataset-automator.streamlit.app/](https://dataset-automator.streamlit.app/)
 * **YouTube Video Pitch & Demo (3:18)**: [https://youtu.be/FVNdMy56zlc](https://youtu.be/FVNdMy56zlc)
-* **Dev.to Technical Article**: [https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7](https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7)
+* **Technical Publication (Bonus Points)**: [Dev.to Technical Deep Dive: Multi-Agent MLOps with Google TabFM & Gemma](https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7)
+* **Community & Social Post**: [LinkedIn Official Project Announcement](https://linkedin.com/in/marie-gervais-koa)
 * **Official GitHub Repository**: [https://github.com/gervais-afk/notebooks-factory](https://github.com/gervais-afk/notebooks-factory)
 
 ---
