@@ -160,12 +160,15 @@ graph TD
 
 | Component | Technology | Architectural Role |
 |---|---|---|
-| **Core Reasoning** | **Google Gemini 3.5 Flash & 3.5 Pro** | Agentic planning, strategic deliberation, and synthesis. |
-| **Tabular Foundation AI** | **Google TabFM (Tabular Foundation Model)** | Tabular embeddings, high-precision classification & regression. |
-| **Governance & Ethics** | **Google PAIR WIT & Google Model Card MCT** | Counterfactual search, SHAP explainability, and Material Model Cards. |
-| **Knowledge Graph** | **Neo4j 5.20 GraphRAG (117 OKF Cards)** | Industry domain ontologies (Telecom, Finance, Healthcare, Real Estate). |
-| **SQL Engine / Ingestion** | **Google BigQuery (`bigframes`) & DuckDB** | Distributed Zero-ETL queries and in-memory OLAP lakehouse. |
-| **Security & Trust** | **`cryptography` (RSASSA-PSS-SHA256) & SKOPS** | Tamper-proof digital signatures and safe model serialization. |
+| **Agentic Engineering & IDE** | **Google Antigravity IDE** | Multi-agent synthesis, FastMCP protocol orchestration, and code generation. |
+| **Core Reasoning & LLMs** | **Google Gemini 3.5 Flash & 3.5 Pro** | Sub-second agentic planning, strategic deliberation, and code auditing. |
+| **Edge SLM Intelligence** | **Google Gemma 2 (2B & 27B)** | Sub-second routine schema validation, edge inference (152 ms), and 125× cost reduction. |
+| **Tabular Foundation AI** | **Google TabFM (Tabular Foundation Model)** | Google Research zero-shot tabular in-context learning, classification & regression. |
+| **Governance & Ethics** | **Google PAIR WIT & Google Model Card MCT** | Counterfactual search, SHAP explainability, and Material Design Model Cards. |
+| **Cloud Backend & Operations** | **Google Cloud Console & Cloud Shell (`magenel85`)** | Authenticated cloud execution VM, serverless execution, and live cloud operations. |
+| **SQL Engine / Warehouse** | **Google BigQuery Studio (`bigframes`) & DuckDB** | Distributed Zero-ETL in-database statistical profiling (48 ms) and local OLAP. |
+| **Knowledge Graph** | **Neo4j 5.20 GraphRAG (117 OKF Cards)** | Domain business ontologies (Telecom, Finance, Healthcare, Real Estate). |
+| **Security & Trust** | **`cryptography` (RSASSA-PSS-SHA256) & SKOPS** | Tamper-proof digital signatures (EU AI Act Art. 12 & 26) and safe model serialization. |
 | **Frontend & Canvas** | **Streamlit, GPU Native SVG `<animateMotion>`** | Dark-first dashboard, 60 FPS spatial canvas, and real-time telemetry. |
 
 ---
@@ -207,7 +210,7 @@ cd notebooks-factory
 
 * **Devpost Official Submission**: [https://devpost.com/software/dataset-automator](https://devpost.com/software/dataset-automator)
 * **Live Production Deployment**: [https://dataset-automator.streamlit.app/](https://dataset-automator.streamlit.app/)
-* **YouTube Video Pitch & Demo (3:16)**: [https://youtu.be/5sjY8_QCQsI](https://youtu.be/5sjY8_QCQsI)
+* **YouTube Video Pitch & Demo (3:18)**: [https://youtu.be/FVNdMy56zlc](https://youtu.be/FVNdMy56zlc)
 * **Dev.to Technical Article**: [https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7](https://dev.to/gervais_marie/how-i-built-a-multi-agent-mlops-control-center-with-google-tabfm-gemma-2b-eu-ai-act-38c7)
 * **Official GitHub Repository**: [https://github.com/gervais-afk/notebooks-factory](https://github.com/gervais-afk/notebooks-factory)
 
