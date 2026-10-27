@@ -410,8 +410,94 @@ section[data-testid="stFileUploadDropzone"]:hover {
 </style>
 """, unsafe_allow_html=True)
 
+# ── §0. AUTHENTICATION & ACCESS CONTROL GATEKEEPER ─────────────────────────────
+import hashlib
+
+def _check_password(entered: str) -> bool:
+    if not entered:
+        return False
+    configured_pwd = ""
+    try:
+        if "APP_PASSWORD" in st.secrets and st.secrets["APP_PASSWORD"]:
+            configured_pwd = str(st.secrets["APP_PASSWORD"]).strip()
+        elif "STREAMLIT_APP_PASSWORD" in st.secrets and st.secrets["STREAMLIT_APP_PASSWORD"]:
+            configured_pwd = str(st.secrets["STREAMLIT_APP_PASSWORD"]).strip()
+    except Exception:
+        pass
+    if not configured_pwd:
+        configured_pwd = os.environ.get("APP_PASSWORD") or os.environ.get("STREAMLIT_APP_PASSWORD", "")
+    
+    if configured_pwd:
+        return entered.strip() == configured_pwd
+    
+    # Hardened cryptographic fallback hash (SHA-256)
+    DEFAULT_PWD_HASH = "0b76f2895cf4d2e4ea18fb63f2caa04b8f004e04a5d63772836e84915a5df800"
+    return hashlib.sha256(entered.strip().encode("utf-8")).hexdigest() == DEFAULT_PWD_HASH
+
+if not st.session_state.get("authenticated", False):
+    st.markdown("""
+    <div style="max-width: 520px; margin: 45px auto 20px auto; text-align: center;">
+        <div style="background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(139,92,246,0.25), rgba(217,70,239,0.2)); border: 1.5px solid rgba(139,92,246,0.5); width: 68px; height: 68px; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(139,92,246,0.45); margin-bottom: 20px;">
+            <span style="font-size: 32px;">🔒</span>
+        </div>
+        <h2 style="font-size: 1.65rem; font-weight: 900; background: linear-gradient(135deg, #a78bfa, #e879f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; letter-spacing: -0.01em;">
+            DATASET AUTOMATOR
+        </h2>
+        <div style="font-size: 0.8rem; color: #a1a1aa; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 24px;">
+            Espace Souverain & Privé — Accès Administrateur
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    col_l, col_center, col_r = st.columns([1, 1.4, 1])
+    with col_center:
+        with st.form("auth_login_form"):
+            st.markdown("""
+            <div style="color: #c4b5fd; font-size: 0.88rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <span>🔑</span> Saisir la clé d'accès maître
+            </div>
+            """, unsafe_allow_html=True)
+            user_pwd = st.text_input(
+                "Clé d'accès",
+                type="password",
+                placeholder="Entrez votre mot de passe administrateur...",
+                label_visibility="collapsed"
+            )
+            btn_submit = st.form_submit_button("⚡ Déverrouiller la Console", use_container_width=True, type="primary")
+            
+            if btn_submit:
+                if _check_password(user_pwd):
+                    st.session_state["authenticated"] = True
+                    st.success("✅ Accès autorisé. Redirection en cours...")
+                    time.sleep(0.3)
+                    st.rerun()
+                else:
+                    st.error("❌ Clé d'accès incorrecte. Accès refusé.")
+        
+        st.markdown("""
+        <div style="margin-top: 24px; padding: 14px; background: rgba(24,24,27,0.7); border: 1px solid rgba(39,39,42,0.7); border-radius: 12px; font-size: 0.74rem; color: #71717a; text-align: center; line-height: 1.5;">
+            🛡️ <strong style="color: #a1a1aa;">Instance Sécurisée</strong> : L'accès public est restreint afin de préserver les quotas d'inférence (Gemini / OpenRouter) et l'intégrité des artefacts de décision.
+        </div>
+        """, unsafe_allow_html=True)
+    
+    st.stop()
+
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 sidebar_logo_html = f'<img src="data:image/jpeg;base64,{LOGO_B64}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;box-shadow:0 0 16px rgba(139,92,246,0.6);border:1.5px solid rgba(139,92,246,0.6);flex-shrink:0;">' if LOGO_B64 else '<div style="background:linear-gradient(135deg,#06b6d4,#8b5cf6,#d946ef);width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 16px rgba(139,92,246,0.6);"><span style="font-size:24px;">⚡</span></div>'
+
+# ── Sidebar: Admin Session & Lock Widget ──────────────────────────────────────
+st.sidebar.markdown("""
+<div style="margin-top:8px;margin-bottom:8px;padding:8px 12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:10px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="color:#10b981;font-weight:700;font-size:0.75rem;display:flex;align-items:center;gap:6px;">
+        <span style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+        Session Active (Admin)
+    </span>
+    <span style="color:#71717a;font-size:0.68rem;font-weight:600;">PRIVÉ</span>
+</div>
+""", unsafe_allow_html=True)
+if st.sidebar.button("🔒 Verrouiller la console", use_container_width=True):
+    st.session_state["authenticated"] = False
+    st.rerun()
 
 # ── Sidebar: Live API Status Widget ───────────────────────────────────────────
 try:
